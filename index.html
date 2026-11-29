@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariam AI Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #090d18;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 24px 18px;
+  background: #111a2d;
+  border-bottom: 1px solid #27334b;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #70aaff;
+}
+
+header p {
+  color: #aab6ca;
+  margin-top: 10px;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: #aab6ca;
+  line-height: 1.8;
+}
+
+.search-box {
+  background: #151f33;
+  border: 1px solid #334563;
+  padding: 18px;
+  border-radius: 18px;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  background: #0c1424;
+  color: white;
+  border: 1px solid #34435d;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #70aaff;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+.ask {
+  width: 100%;
+  margin-top: 14px;
+  background: #3987ed;
+  color: white;
+  font-weight: bold;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.tool {
+  background: #151f33;
+  border: 1px solid #293953;
+  color: white;
+  padding: 22px 10px;
+  text-align: center;
+  border-radius: 15px;
+  font-size: 16px;
+}
+
+.tool span {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 18px;
+  background: #151f33;
+  border-radius: 14px;
+  line-height: 1.8;
+  display: none;
+  white-space: pre-wrap;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8392aa;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✨ Mariam AI Studio</div>
+  <p>منصتك الذكية للإبداع والتكنولوجيا</p>
+</header>
+
+<main>
+
+<section class="welcome">
+  <h1>مرحباً بك في عالم الذكاء الاصطناعي 🚀</h1>
+  <p>
+    اكتشفي أدوات الذكاء الاصطناعي في مكان واحد.
+    ابدئي رحلتك بالإبداع والتعلم والابتكار.
+  </p>
+</section>
+
+<section class="search-box">
+  <textarea id="question"
+  placeholder="اكتبي ما تريدين من الذكاء الاصطناعي..."></textarea>
+
+  <button class="ask" onclick="askAI()">
+    ✨ ابدأ الآن
+  </button>
+</section>
+
+<div class="result" id="result"></div>
+
+<section class="tools">
+
+  <button class="tool" onclick="chooseTool('الذكاء الاصطناعي')">
+    <span>🤖</span>
+    مساعد الذكاء الاصطناعي
+  </button>
+
+  <button class="tool" onclick="chooseTool('الكتابة')">
+    <span>✍️</span>
+    الكتابة والإبداع
+  </button>
+
+  <button class="tool" onclick="chooseTool('البرمجة')">
+    <span>💻</span>
+    البرمجة
+  </button>
+
+  <button class="tool" onclick="chooseTool('التعليم')">
+    <span>📚</span>
+    التعليم والتعلم
+  </button>
+
+  <button class="tool" onclick="chooseTool('الصور')">
+    <span>🎨</span>
+    إنشاء الصور
+  </button>
+
+  <button class="tool" onclick="chooseTool('الأدوات')">
+    <span>⚡</span>
+    الأدوات الذكية
+  </button>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 Mariam AI Studio
+  <br><br>
+  Made with creativity ❤️
+</footer>
+
+<script>
+function askAI() {
+  const question = document.getElementById("question").value.trim();
+  const result = document.getElementById("result");
+
+  if (!question) {
+    alert("اكتبي سؤالك أولاً");
+    return;
+  }
+
+  result.style.display = "block";
+  result.textContent =
+    "تم استقبال طلبك بنجاح! 🚀\n\n" +
+    "سيتم ربط المساعد الذكي بواجهة الذكاء الاصطناعي في الخطوة القادمة.\n\n" +
+    "طلبك: " + question;
+}
+
+function chooseTool(name) {
+  document.getElementById("question").value =
+    "أريد استخدام أداة " + name;
+  document.getElementById("question").focus();
+}
+</script>
+
+</body>
+</html>
