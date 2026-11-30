@@ -3,136 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mariam AI Studio</title>
+<title>Mariam AI Studio - منصة الذكاء الاصطناعي</title>
+<link href="https://googleapis.com" rel="stylesheet">
 
 <style>
+:root {
+  --bg-black: #050507;
+  --bg-card: #111116;
+  --pink-main: #ec4899;
+  --pink-light: #f472b6;
+  --pink-glow: rgba(236, 72, 153, 0.25);
+  --text-main: #ffffff;
+  --text-muted: #a1a1aa;
+  --border: rgba(236, 72, 153, 0.3);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: 'Cairo', sans-serif;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #090d18;
-  color: white;
+  background: var(--bg-black);
+  color: var(--text-main);
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 header {
-  padding: 24px 18px;
-  background: #111a2d;
-  border-bottom: 1px solid #27334b;
+  padding: 20px;
+  background: rgba(17, 17, 22, 0.95);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #70aaff;
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--pink-main), var(--pink-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-header p {
-  color: #aab6ca;
-  margin-top: 10px;
+.lang-btn {
+  background: var(--bg-black);
+  color: var(--pink-light);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 main {
-  max-width: 750px;
+  max-width: 800px;
+  width: 100%;
   margin: auto;
   padding: 25px 18px;
+  flex: 1;
 }
 
 .welcome {
+  text-align: center;
   margin-bottom: 25px;
 }
 
 .welcome h1 {
-  font-size: 27px;
-  margin-bottom: 12px;
+  font-size: 26px;
+  margin-bottom: 8px;
 }
 
 .welcome p {
-  color: #aab6ca;
-  line-height: 1.8;
+  color: var(--text-muted);
+  font-size: 15px;
 }
 
 .search-box {
-  background: #151f33;
-  border: 1px solid #334563;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   padding: 18px;
   border-radius: 18px;
+  box-shadow: 0 8px 30px var(--pink-glow);
 }
 
 textarea {
   width: 100%;
-  height: 120px;
-  background: #0c1424;
+  height: 110px;
+  background: var(--bg-black);
   color: white;
-  border: 1px solid #34435d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   padding: 14px;
   font-size: 16px;
-  resize: vertical;
+  resize: none;
   outline: none;
+  transition: 0.3s;
 }
 
 textarea:focus {
-  border-color: #70aaff;
-}
-
-button {
-  border: none;
-  cursor: pointer;
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 16px;
+  border-color: var(--pink-main);
 }
 
 .ask {
   width: 100%;
   margin-top: 14px;
-  background: #3987ed;
+  background: linear-gradient(135deg, var(--pink-main), #db2777);
   color: white;
-  font-weight: bold;
-}
-
-.tools {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
-  margin-top: 25px;
-}
-
-.tool {
-  background: #151f33;
-  border: 1px solid #293953;
-  color: white;
-  padding: 22px 10px;
-  text-align: center;
-  border-radius: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
   font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--pink-glow);
+  transition: transform 0.2s, opacity 0.2s;
 }
 
-.tool span {
-  display: block;
-  font-size: 27px;
-  margin-bottom: 12px;
+.ask:active {
+  transform: scale(0.98);
+  opacity: 0.9;
 }
 
 .result {
   margin-top: 20px;
   padding: 18px;
-  background: #151f33;
+  background: var(--bg-card);
+  border-right: 4px solid var(--pink-main);
   border-radius: 14px;
   line-height: 1.8;
   display: none;
   white-space: pre-wrap;
 }
 
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.tool {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  padding: 20px 12px;
+  text-align: center;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tool:hover {
+  border-color: var(--pink-main);
+  box-shadow: 0 4px 20px var(--pink-glow);
+  transform: translateY(-3px);
+}
+
+.tool span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
 footer {
   text-align: center;
-  padding: 30px;
-  color: #8392aa;
+  padding: 25px;
+  color: var(--text-muted);
   font-size: 13px;
 }
 </style>
@@ -142,92 +189,76 @@ footer {
 
 <header>
   <div class="logo">✨ Mariam AI Studio</div>
-  <p>منصتك الذكية للإبداع والتكنولوجيا</p>
+  <button class="lang-btn" onclick="toggleLang()">EN</button>
 </header>
 
 <main>
+  <section class="welcome">
+    <h1 id="title">مرحباً بك في عالم الذكاء الاصطناعي 🚀</h1>
+    <p id="subtitle">منصتك الشاملة للإبداع، البحث، البرمجة، وإنشاء الصور</p>
+  </section>
 
-<section class="welcome">
-  <h1>مرحباً بك في عالم الذكاء الاصطناعي 🚀</h1>
-  <p>
-    اكتشفي أدوات الذكاء الاصطناعي في مكان واحد.
-    ابدئي رحلتك بالإبداع والتعلم والابتكار.
-  </p>
-</section>
+  <section class="search-box">
+    <textarea id="question" placeholder="اكتبي ما تريدين من الذكاء الاصطناعي..."></textarea>
+    <button class="ask" id="askBtn" onclick="askAI()">✨ إرسال الطلب</button>
+  </section>
 
-<section class="search-box">
-  <textarea id="question"
-  placeholder="اكتبي ما تريدين من الذكاء الاصطناعي..."></textarea>
+  <div class="result" id="result"></div>
 
-  <button class="ask" onclick="askAI()">
-    ✨ ابدأ الآن
-  </button>
-</section>
-
-<div class="result" id="result"></div>
-
-<section class="tools">
-
-  <button class="tool" onclick="chooseTool('الذكاء الاصطناعي')">
-    <span>🤖</span>
-    مساعد الذكاء الاصطناعي
-  </button>
-
-  <button class="tool" onclick="chooseTool('الكتابة')">
-    <span>✍️</span>
-    الكتابة والإبداع
-  </button>
-
-  <button class="tool" onclick="chooseTool('البرمجة')">
-    <span>💻</span>
-    البرمجة
-  </button>
-
-  <button class="tool" onclick="chooseTool('التعليم')">
-    <span>📚</span>
-    التعليم والتعلم
-  </button>
-
-  <button class="tool" onclick="chooseTool('الصور')">
-    <span>🎨</span>
-    إنشاء الصور
-  </button>
-
-  <button class="tool" onclick="chooseTool('الأدوات')">
-    <span>⚡</span>
-    الأدوات الذكية
-  </button>
-
-</section>
-
+  <section class="tools">
+    <button class="tool" onclick="chooseTool('المحادثة الذكية')">
+      <span>🤖</span> مساعد الذكاء الاصطناعي
+    </button>
+    <button class="tool" onclick="chooseTool('البحث بمصادر')">
+      <span>🔍</span> بحث الويب الذكي
+    </button>
+    <button class="tool" onclick="chooseTool('إنشاء الصور')">
+      <span>🎨</span> إنشاء الصور
+    </button>
+    <button class="tool" onclick="chooseTool('تلخيص PDF')">
+      <span>📄</span> قراءة وتلخيص PDF
+    </button>
+    <button class="tool" onclick="chooseTool('البرمجة')">
+      <span>💻</span> مساعد البرمجة
+    </button>
+    <button class="tool" onclick="chooseTool('الكتابة والترجمة')">
+      <span>✍️</span> الكتابة والترجمة
+    </button>
+  </section>
 </main>
 
 <footer>
-  © 2026 Mariam AI Studio
-  <br><br>
-  Made with creativity ❤️
+  © 2026 Mariam AI Studio — Global AI Platform
 </footer>
 
 <script>
+let isArabic = true;
+
+function toggleLang() {
+  isArabic = !isArabic;
+  document.documentElement.dir = isArabic ? "rtl" : "ltr";
+  document.querySelector(".lang-btn").textContent = isArabic ? "EN" : "عربي";
+  document.getElementById("title").textContent = isArabic ? "مرحباً بك في عالم الذكاء الاصطناعي 🚀" : "Welcome to Mariam AI Studio 🚀";
+  document.getElementById("subtitle").textContent = isArabic ? "منصتك الشاملة للإبداع، البحث، البرمجة، وإنشاء الصور" : "Your all-in-one platform for AI chat, search, coding & images";
+  document.getElementById("question").placeholder = isArabic ? "اكتبي ما تريدين من الذكاء الاصطناعي..." : "Ask AI anything...";
+  document.getElementById("askBtn").textContent = isArabic ? "✨ إرسال الطلب" : "✨ Send Request";
+}
+
 function askAI() {
   const question = document.getElementById("question").value.trim();
   const result = document.getElementById("result");
 
   if (!question) {
-    alert("اكتبي سؤالك أولاً");
+    alert(isArabic ? "اكتبي سؤالك أولاً" : "Please enter your question first");
     return;
   }
 
   result.style.display = "block";
-  result.textContent =
-    "تم استقبال طلبك بنجاح! 🚀\n\n" +
-    "سيتم ربط المساعد الذكي بواجهة الذكاء الاصطناعي في الخطوة القادمة.\n\n" +
-    "طلبك: " + question;
+  result.textContent = (isArabic ? "⏳ جاري الاتصال بالذكاء الاصطناعي...\n\nطلبك: " : "⏳ Connecting to AI...\n\nYour prompt: ") + question;
 }
 
 function chooseTool(name) {
-  document.getElementById("question").value =
-    "أريد استخدام أداة " + name;
+  document.getElementById("question").value = (isArabic ? "أريد استخدام أداة: " : "I want to use tool: ") + name + "\n";
   document.getElementById("question").focus();
 }
 </script>
