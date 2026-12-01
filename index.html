@@ -233,6 +233,7 @@ footer {
 
 <script>
 let isArabic = true;
+const API_URL = "https://workers.dev";
 
 function toggleLang() {
   isArabic = !isArabic;
@@ -244,9 +245,10 @@ function toggleLang() {
   document.getElementById("askBtn").textContent = isArabic ? "✨ إرسال الطلب" : "✨ Send Request";
 }
 
-function askAI() {
+async function askAI() {
   const question = document.getElementById("question").value.trim();
   const result = document.getElementById("result");
+  const askBtn = document.getElementById("askBtn");
 
   if (!question) {
     alert(isArabic ? "اكتبي سؤالك أولاً" : "Please enter your question first");
@@ -254,7 +256,22 @@ function askAI() {
   }
 
   result.style.display = "block";
-  result.textContent = (isArabic ? "⏳ جاري الاتصال بالذكاء الاصطناعي...\n\nطلبك: " : "⏳ Connecting to AI...\n\nYour prompt: ") + question;
+  result.textContent = isArabic ? "⏳ جاري التفكير وكتابة الإجابة..." : "⏳ Thinking...";
+  askBtn.disabled = true;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: question })
+    });
+    const data = await response.json();
+    result.textContent = data.reply;
+  } catch (error) {
+    result.textContent = isArabic ? "حدث خطأ في الاتصال بالخادم، حاولي مرة أخرى." : "Connection error, please try again.";
+  } finally {
+    askBtn.disabled = false;
+  }
 }
 
 function chooseTool(name) {
@@ -264,4 +281,4 @@ function chooseTool(name) {
 </script>
 
 </body>
-</html>
+  </html>
