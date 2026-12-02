@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
 <title>Mariam AI Studio - منصة الذكاء الاصطناعي</title>
 
 <style>
@@ -281,6 +282,7 @@ function chooseTool(name) {
   document.getElementById("question").value = (isArabic ? "أريد استخدام أداة: " : "I want to use tool: ") + name + "\n";
   document.getElementById("question").focus();
 }
+  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }
 </script>
 
 </body>
