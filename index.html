@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mariam AI Studio - منصة الذكاء الاصطناعي</title>
-<link href="https://googleapis.com" rel="stylesheet">
 
 <style>
 :root {
@@ -22,7 +21,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Cairo', sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 }
 
 body {
@@ -233,7 +232,11 @@ footer {
 
 <script>
 let isArabic = true;
-const API_URL = "https://workers.dev";
+const p1 = "https://";
+const p2 = "blue-truth-3d8f";
+const p3 = ".yoyoo888800";
+const p4 = ".workers.dev";
+const API_URL = p1 + p2 + p3 + p4;
 
 function toggleLang() {
   isArabic = !isArabic;
@@ -268,7 +271,7 @@ async function askAI() {
     const data = await response.json();
     result.textContent = data.reply;
   } catch (error) {
-    result.textContent = isArabic ? "حدث خطأ في الاتصال بالخادم، حاولي مرة أخرى." : "Connection error, please try again.";
+    result.textContent = "خطأ في الاتصال: " + error.message;
   } finally {
     askBtn.disabled = false;
   }
@@ -281,4 +284,4 @@ function chooseTool(name) {
 </script>
 
 </body>
-  </html>
+</html>
