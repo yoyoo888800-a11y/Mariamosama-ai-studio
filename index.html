@@ -401,3 +401,117 @@ function startVoice() {
   rec.lang = isArabic ? "ar-EG" : "en-US";
   const btn = document.getElementById("micBtn");
   btn.classList.add("recording");
+btn.textContent = "🔴 جاري الاستماع...";
+  rec.onresult = (e) => {
+    document.getElementById("question").value += e.results[0][0].transcript + " ";
+  };
+  rec.onend = () => {
+    btn.classList.remove("recording");
+    btn.textContent = "🎙️ تحدث بالصوت";
+  };
+  rec.start();
+}
+
+function handleImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const prev = document.getElementById("previewImg");
+    prev.src = e.target.result;
+    prev.style.display = "block";
+    currentMode = "image";
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    document.getElementById("question").value = "لخص لي هذا الملف:\n\n" + e.target.result.slice(0, 4000);
+  };
+  reader.readAsText(file);
+}
+
+async function askAI() {
+  const question = document.getElementById("question").value.trim();
+  const card = document.getElementById("resultCard");
+  const textEl = document.getElementById("resultText");
+  const actionBar = document.getElementById("actionBar");
+  const askBtn = document.getElementById("askBtn");
+
+  if (!question) {
+    alert(isArabic ? "اكتبي طلبك أو استخدمي المايك أولاً" : "Please enter a prompt first");
+    return;
+  }
+
+  card.style.display = "block";
+  askBtn.disabled = true;
+
+  if (currentMode === "image") {
+    actionBar.style.display = "none";
+    textEl.innerHTML = "🎨 جاري تصميم الصورة بدقة عالية...";
+    const seed = Math.floor(Math.random() * 100000);
+    const imgHost = "https://" + "image.pollinations.ai" + "/prompt/";
+    const imgUrl = imgHost + encodeURIComponent(question + ", 4k") + "?width=768&height=768&nologo=true&seed=" + seed;
+    const img = new Image();
+    img.onload = () => {
+      textEl.innerHTML = "✨ تم التصميم بنجاح:<img class='gen-img' src='" + imgUrl + "'>" +
+        "<br><a class='act-btn' style='display:inline-block;margin-top:10px;text-decoration:none' href='" + imgUrl + "' target='_blank'>⬇️ حفظ الصورة</a>";
+      askBtn.disabled = false;
+    };
+    img.onerror = () => {
+      textEl.textContent = "تعذر تحميل الصورة، حاولي مرة أخرى.";
+      askBtn.disabled = false;
+    };
+    img.src = imgUrl;
+    return;
+  }
+
+  actionBar.style.display = "flex";
+  textEl.textContent = "⏳ جاري التفكير...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: question })
+    });
+    const data = await response.json();
+    lastReplyText = data.reply;
+    textEl.textContent = lastReplyText;
+  } catch (error) {
+    textEl.textContent = "خطأ في الاتصال: " + error.message;
+  } finally {
+    askBtn.disabled = false;
+  }
+}
+
+function speakResult() {
+  if (!lastReplyText) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(lastReplyText);
+  utter.lang = isArabic ? "ar-SA" : "en-US";
+  window.speechSynthesis.speak(utter);
+}
+
+function copyResult() {
+  if (!lastReplyText) return;
+  navigator.clipboard.writeText(lastReplyText);
+  alert("✅ تم نسخ الإجابة!");
+}
+
+function shareWhatsApp() {
+  if (!lastReplyText) return;
+  const wa = "https://" + "://whatsapp.com" + "/send?text=" + encodeURIComponent(lastReplyText);
+  window.open(wa, "_blank");
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>
